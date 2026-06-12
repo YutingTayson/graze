@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Graze - Авторизация</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ОСНОВНОЙ ФОН ОКНА */
+QMainWindow {
+    background-color: rgb(16, 16, 18);
+}
+
+/* Центральный виджет */
+#centralwidget {
+    background-color: transparent;
+}
+
+/* ОСНОВНОЙ ФРЕЙМ */
+#frame {
+    background-color: rgb(16, 16, 18);
+    border: none;
+}
+
+/* ==================== КНОПКИ ==================== */
+
+/* ОБЩИЕ КНОПКИ */
+QPushButton {
+    background-color: rgb(31, 31, 33);
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 20px;
+    font-family: &quot;Manjari&quot;;
+    font-size: 12pt;
+    padding: 8px 16px;
+}
+
+QPushButton:hover {
+    background-color: #CE1E1E;
+}
+
+QPushButton:pressed {
+    background-color: #AE1818;
+}
+
+/* КНОПКА ВХОДА ОТДЕЛЬНО */
+#login_button {
+    background-color: rgb(239, 59, 59);
+    color: rgb(255, 255, 255);
+    border: none;
+    border-radius: 20px;
+    font-family: &quot;Montserrat&quot;;
+    font-size: 13pt;
+    font-weight: bold;
+    padding: 12px 24px;
+}
+
+#login_button:hover {
+    background-color: #CE1E1E;
+}
+
+#login_button:pressed {
+    background-color: #AE1818;
+}
+
+#login_button:disabled {
+    background-color: rgba(239, 59, 59, 0.5);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ДОПОЛНИТЕЛЬНЫЕ КНОПКИ */
+#setting_button,
+#language_button {
+    background-color: rgba(31, 31, 33, 0.7);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: &quot;Manjari&quot;;
+    font-size: 12pt;
+    border-radius: 20px;
+}
+
+#setting_button:hover,
+#language_button:hover {
+    background-color: rgba(206, 30, 30, 0.7);
+    border: 1px solid rgba(239, 59, 59, 0.5);
+}
+
+#setting_button:pressed,
+#language_button:pressed {
+    background-color: rgba(174, 24, 24, 0.7);
+}
+
+/* ==================== ПОЛЯ ВВОДА ==================== */
+QLineEdit {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-family: &quot;K2D&quot;;
+    font-size: 12pt;
+    border-bottom: 1px solid #4E5B65;
+    padding: 5px 0px;
+}
+
+QLineEdit:focus {
+    border-bottom: 2px solid #EF3B3B;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+QLineEdit::placeholder {
+    color: #4E5B65;
+    font-family: &quot;K2D&quot;;
+    font-size: 12pt;
+}
+
+/* ==================== ТЕКСТ ==================== */
+
+/* ЗАГОЛОВОК &quot;АВТОРИЗАЦИЯ&quot; */
+#auth {
+    color: white;
+    font-family: &quot;Lato&quot;;
+    font-size: 26pt;
+    font-weight: bold;
+    background-color: transparent;
+}
+
+/* ССЫЛКА &quot;ПРОБЛЕМЫ С ВХОДОМ&quot; */
+#label {
+    font-family: &quot;K2D&quot;;
+    font-size: 9pt;
+    background-color: transparent;
+    color: rgb(221, 133, 36);
+}
+
+/* ==================== ДРУГИЕ ЭЛЕМЕНТЫ ==================== */
+
+/* ФРЕЙМ ЛОГОТИПА */
+#logo {
+    background-color: transparent;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+}
+
+/* ПРОЗРАЧНЫЙ ВИДЖЕТ */
+#widget {
+    background-color: transparent;
+    border: none;
+}
+
+/* ==================== ФОКУС И СОСТОЯНИЯ ==================== */
+
+QPushButton:focus,
+QLineEdit:focus {
+    outline: none;
+}
+
+QPushButton:disabled {
+    background-color: rgba(31, 31, 33, 0.5);
+    color: rgba(255, 255, 255, 0.5);
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>900</width>
+      <height>550</height>
+     </rect>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <widget class="QFrame" name="logo">
+     <property name="geometry">
+      <rect>
+       <x>160</x>
+       <y>90</y>
+       <width>231</width>
+       <height>261</height>
+      </rect>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="setting_button">
+     <property name="geometry">
+      <rect>
+       <x>100</x>
+       <y>370</y>
+       <width>354</width>
+       <height>48</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Тех. поддержка</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="language_button">
+     <property name="geometry">
+      <rect>
+       <x>140</x>
+       <y>440</y>
+       <width>278</width>
+       <height>48</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Сменить язык</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="auth">
+     <property name="geometry">
+      <rect>
+       <x>500</x>
+       <y>150</y>
+       <width>241</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Авторизация</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="line_1">
+     <property name="geometry">
+      <rect>
+       <x>500</x>
+       <y>220</y>
+       <width>347</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>USERNAME</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="line_2">
+     <property name="geometry">
+      <rect>
+       <x>500</x>
+       <y>270</y>
+       <width>347</width>
+       <height>35</height>
+      </rect>
+     </property>
+     <property name="echoMode">
+      <enum>QLineEdit::EchoMode::Password</enum>
+     </property>
+     <property name="placeholderText">
+      <string>PASSWORD</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="login_button">
+     <property name="geometry">
+      <rect>
+       <x>520</x>
+       <y>340</y>
+       <width>303</width>
+       <height>56</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Войти</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>550</x>
+       <y>410</y>
+       <width>241</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Возникли проблемы с входом в систему?</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignmentFlag::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QWidget" name="widget" native="true">
+     <property name="geometry">
+      <rect>
+       <x>440</x>
+       <y>460</y>
+       <width>451</width>
+       <height>80</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

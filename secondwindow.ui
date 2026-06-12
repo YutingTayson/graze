@@ -1,0 +1,1075 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SecondWindow</class>
+ <widget class="QMainWindow" name="SecondWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>650</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Главное меню</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ОСНОВНОЕ ОКНО - ПРОЗРАЧНОЕ */
+QMainWindow {
+    background-color: transparent;
+}
+
+/* Центральный виджет - полностью прозрачный */
+#centralwidget {
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+}
+
+/* ТЕНИ ПАНЕЛЕЙ */
+#leftPanel, #centerPanel, #rightPanel, #panel4, #searchPanel {
+    border-radius: 17px;
+}
+
+/* ЛЕВАЯ ПАНЕЛЬ */
+#leftPanel {
+    background-color: rgba(15, 15, 15, 0.7);
+}
+
+/* ЦЕНТРАЛЬНАЯ ПАНЕЛЬ */
+#centerPanel {
+    background-color: rgba(20, 20, 20, 0.7);
+}
+
+/* ПРАВАЯ ПАНЕЛЬ */
+#rightPanel {
+    background-color: rgba(26, 26, 26, 0.7);
+}
+
+/* ОСНОВНАЯ ПАНЕЛЬ НАСТРОЕК (НЕПРОЗРАЧНАЯ) */
+#panel4 {
+    background-color: #0F1012;
+    border: 1px solid rgba(77, 77, 77, 0.7);
+}
+
+/* РАЗДЕЛИТЕЛИ */
+#divider1, #divider2 {
+    background-color: rgba(77, 77, 77, 0.7);
+}
+
+/* ПАНЕЛЬ ПОИСКА */
+#searchPanel {
+    background-color: rgba(15, 15, 15, 0.7);
+    border: 1px solid rgba(77, 77, 77, 0.7);
+    border-radius: 11px;
+}
+
+/* ЛОГОТИП И НАСТРОЙКИ */
+#logo1 {
+    background-color: transparent;
+}
+
+/* КНОПКА НАСТРОЕК */
+#settingsButton {
+    background-color: transparent;
+    border: none;
+}
+
+#settingsButton:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+/* КНОПКИ БОКОВОЙ ПАНЕЛИ */
+QLabel[buttonNumber] {
+    background-color: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+QLabel[buttonNumber]:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+/* АКТИВНАЯ БОКОВАЯ КНОПКА */
+QLabel[buttonNumber].active {
+    background-color: rgba(255, 0, 0, 0.3);
+    border: 2px solid rgba(255, 0, 0, 0.8);
+    border-radius: 5px;
+}
+
+/* КНОПКИ РЕСУРСОВ */
+#woodbutton, #cornbutton, #stonebutton, #goldbutton {
+    background-color: #351717;
+    border-radius: 11px;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+#woodbutton:disabled, #cornbutton:disabled, #stonebutton:disabled, #goldbutton:disabled {
+    background-color: #17181B;
+}
+
+/* КРУГИ ПЕРЕКЛЮЧАТЕЛЕЙ */
+#woodbuttonCircle, #cornbuttonCircle, #stonebuttonCircle, #goldbuttonCircle {
+    background: transparent;
+    border: none;
+}
+
+/* СЛАЙДЕРЫ */
+.slider-track {
+    background-color: #23262D;
+    border-radius: 3.5px;
+    border: none;
+}
+
+.slider-fill {
+    background-color: #EF3B3B;
+    border-radius: 3.5px;
+    border: none;
+}
+
+.slider-handle {
+    background: #FFFCFC;
+    border-radius: 8px;
+    border: none;
+}
+
+/* КНОПКА ЗАПУСКА */
+#startButton {
+    background-color: #0F0F0F;
+    border: 1px solid #3D3838;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+#startButton:hover {
+    background-color: #1A1A1A;
+    border: 1px solid #4D4848;
+}
+
+#startButton:pressed {
+    background-color: #080808;
+}
+
+#startButton.running {
+    background-color: #8B0000;
+    border: 1px solid #FF0000;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* ==================== СТИЛИ ТЕКСТОВ В 4 ПАНЕЛИ ==================== */
+
+/* ЗАГОЛОВКИ РЕСУРСОВ (Дерево, Кукуруза, Камень, Золото) */
+#woodText, #cornText, #stoneText, #goldText {
+    background-color: transparent;
+    border: none;
+    color: #F5F5F5;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ТЕКСТЫ "Количество маршей" и "Уровень плиток" */
+#marchText, #cornmarchText, #stonemarchText, #goldmarchText,
+#woodpliteText, #cornpliteText, #stonepliteText, #goldpliteText {
+    background-color: transparent;
+    border: none;
+    color: #F5F5F5;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ЗНАЧЕНИЯ СЛАЙДЕРОВ */
+#sliderValueLabel, #cornsliderValueLabel, #stonesliderValueLabel, #goldsValueLabel,
+#woodpliteValueLabel, #cornpliteValueLabel, #stonepliteValueLabel, #goldpliteValueLabel {
+    background-color: transparent;
+    border: none;
+    color: #FFFCFC;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ЛИНИИ РАЗДЕЛИТЕЛИ МЕЖДУ РЕСУРСАМИ */
+#woodLine, #cornLine, #stoneLine, #goldLine {
+    background-color: #1B1B1E;
+    border: none;
+    border-radius: 0px;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ИКОНКИ РЕСУРСОВ */
+#woodIcon, #cornIcon, #stoneIcon, #goldIcon,
+#marchIcon, #cornmarchIcon, #stonemarchIcon, #goldmarchIcon,
+#woodpliteIcon, #cornpliteIcon, #stonepliteIcon, #goldpliteIcon {
+    background-color: transparent;
+    border: none;
+    margin: 0px;
+    padding: 0px;
+}
+
+/* ТЕКСТ "АВТО-ФАРМ / РЕСУРСЫ" */
+#labelAutoFarm {
+    background: transparent;
+    border: none;
+    font-size: 16px;
+}
+
+/* ТЕКСТ "ОБЩЕЕ" */
+#labelObshee {
+    color: #515359;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: transparent;
+    margin-left: 0px;
+    padding-left: 0px;
+}
+
+/* КНОПКА "РЕСУРСЫ" */
+#buttonResursy {
+    text-align: left;
+    padding-left: 0px;
+    border-radius: 5px;
+    border: none;
+    background-color: transparent;
+    color: #EF3B3B;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#buttonResursy:hover {
+    background-color: rgba(239, 59, 59, 0.1);
+}
+
+/* ПОЛЕ ПОИСКА */
+#searchInput {
+    background: transparent;
+    border: none;
+    color: #AAAAAA;
+    font-size: 14px;
+    padding: 0px;
+    margin: 0px;
+}
+
+#searchInput::placeholder {
+    color: #888888;
+}
+
+/* ИКОНКА ПОИСКА */
+#searchIcon {
+    background: transparent;
+    border: none;
+    color: #888888;
+    font-size: 14px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>900</width>
+     <height>650</height>
+    </rect>
+   </property>
+   <widget class="QFrame" name="leftPanel">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>71</width>
+      <height>650</height>
+     </rect>
+    </property>
+    <widget class="QFrame" name="logo1">
+     <property name="geometry">
+      <rect>
+       <x>13</x>
+       <y>10</y>
+       <width>35</width>
+       <height>52</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="settingsButton">
+     <property name="geometry">
+      <rect>
+       <x>12</x>
+       <y>601</y>
+       <width>37</width>
+       <height>37</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="divider1">
+    <property name="geometry">
+     <rect>
+      <x>61</x>
+      <y>0</y>
+      <width>1</width>
+      <height>650</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QFrame" name="centerPanel">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>0</y>
+      <width>187</width>
+      <height>650</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="labelObshee">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>30</y>
+       <width>187</width>
+       <height>25</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Общее</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="buttonResursy">
+     <property name="geometry">
+      <rect>
+       <x>13</x>
+       <y>70</y>
+       <width>161</width>
+       <height>33</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Ресурсы</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="divider2">
+    <property name="geometry">
+     <rect>
+      <x>249</x>
+      <y>0</y>
+      <width>1</width>
+      <height>650</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QFrame" name="rightPanel">
+    <property name="geometry">
+     <rect>
+      <x>250</x>
+      <y>0</y>
+      <width>650</width>
+      <height>650</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="labelAutoFarm">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>30</y>
+       <width>300</width>
+       <height>25</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QFrame" name="searchPanel">
+     <property name="geometry">
+      <rect>
+       <x>385</x>
+       <y>30</y>
+       <width>247</width>
+       <height>37</height>
+      </rect>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="leftMargin">
+       <number>12</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>12</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="searchIcon">
+        <property name="maximumSize">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>🔍</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="searchInput">
+        <property name="placeholderText">
+         <string>Поиск...</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+    <widget class="QFrame" name="panel4">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>77</y>
+       <width>559</width>
+       <height>482</height>
+      </rect>
+     </property>
+     
+     <!-- ЛЕВАЯ КОЛОНКА -->
+     <!-- Дерево -->
+     <widget class="QLabel" name="woodIcon">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>34</y>
+        <width>18</width>
+        <height>18</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="woodText">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>30</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Дерево</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="woodLine">
+      <property name="geometry">
+       <rect>
+        <x>26</x>
+        <y>57</y>
+        <width>231</width>
+        <height>2</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="woodbutton">
+      <property name="geometry">
+       <rect>
+        <x>226</x>
+        <y>30</y>
+        <width>34</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="woodbuttonCircle">
+      <property name="geometry">
+       <rect>
+        <x>238</x>
+        <y>31</y>
+        <width>21</width>
+        <height>21</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Количество маршей (дерево) -->
+     <widget class="QLabel" name="marchIcon">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>64</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="marchText">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>60</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Количество маршей</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="sliderValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>60</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="sliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>26</x>
+        <y>87</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Уровень плиток (дерево) -->
+     <widget class="QLabel" name="woodpliteIcon">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>127</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="woodpliteText">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>123</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Уровень плиток</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="woodpliteValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>123</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="woodpliteSliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>26</x>
+        <y>150</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     
+     <!-- Кукуруза -->
+     <widget class="QLabel" name="cornIcon">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>204</y>
+        <width>19</width>
+        <height>28</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cornText">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>200</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Кукуруза</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="cornLine">
+      <property name="geometry">
+       <rect>
+        <x>26</x>
+        <y>227</y>
+        <width>231</width>
+        <height>2</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="cornbutton">
+      <property name="geometry">
+       <rect>
+        <x>226</x>
+        <y>200</y>
+        <width>34</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cornbuttonCircle">
+      <property name="geometry">
+       <rect>
+        <x>238</x>
+        <y>201</y>
+        <width>21</width>
+        <height>21</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Количество маршей (кукуруза) -->
+     <widget class="QLabel" name="cornmarchIcon">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>234</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cornmarchText">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>230</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Количество маршей</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cornsliderValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>230</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="cornsliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>26</x>
+        <y>257</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Уровень плиток (кукуруза) -->
+     <widget class="QLabel" name="cornpliteIcon">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>297</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cornpliteText">
+      <property name="geometry">
+       <rect>
+        <x>55</x>
+        <y>293</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Уровень плиток</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cornpliteValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>293</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="cornpliteSliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>26</x>
+        <y>320</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     
+     <!-- ПРАВАЯ КОЛОНКА -->
+     <!-- Камень -->
+     <widget class="QLabel" name="stoneIcon">
+      <property name="geometry">
+       <rect>
+        <x>315</x>
+        <y>34</y>
+        <width>25</width>
+        <height>38</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="stoneText">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>30</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Камень</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="stoneLine">
+      <property name="geometry">
+       <rect>
+        <x>311</x>
+        <y>57</y>
+        <width>231</width>
+        <height>2</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="stonebutton">
+      <property name="geometry">
+       <rect>
+        <x>511</x>
+        <y>30</y>
+        <width>34</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="stonebuttonCircle">
+      <property name="geometry">
+       <rect>
+        <x>523</x>
+        <y>31</y>
+        <width>21</width>
+        <height>21</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Количество маршей (камень) -->
+     <widget class="QLabel" name="stonemarchIcon">
+      <property name="geometry">
+       <rect>
+        <x>315</x>
+        <y>64</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="stonemarchText">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>60</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Количество маршей</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="stonesliderValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>505</x>
+        <y>60</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="stonesliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>311</x>
+        <y>87</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Уровень плиток (камень) -->
+     <widget class="QLabel" name="stonepliteIcon">
+      <property name="geometry">
+       <rect>
+        <x>315</x>
+        <y>127</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="stonepliteText">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>123</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Уровень плиток</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="stonepliteValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>505</x>
+        <y>123</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="stonepliteSliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>311</x>
+        <y>150</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     
+     <!-- Золото -->
+     <widget class="QLabel" name="goldIcon">
+      <property name="geometry">
+       <rect>
+        <x>315</x>
+        <y>204</y>
+        <width>23</width>
+        <height>23</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="goldText">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>200</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Золото</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="goldLine">
+      <property name="geometry">
+       <rect>
+        <x>311</x>
+        <y>227</y>
+        <width>231</width>
+        <height>2</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="goldbutton">
+      <property name="geometry">
+       <rect>
+        <x>511</x>
+        <y>200</y>
+        <width>34</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="goldbuttonCircle">
+      <property name="geometry">
+       <rect>
+        <x>523</x>
+        <y>201</y>
+        <width>21</width>
+        <height>21</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Количество маршей (золото) -->
+     <widget class="QLabel" name="goldmarchIcon">
+      <property name="geometry">
+       <rect>
+        <x>315</x>
+        <y>234</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="goldmarchText">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>230</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Количество маршей</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="goldsValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>505</x>
+        <y>230</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="goldsSliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>311</x>
+        <y>257</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     <!-- Уровень плиток (золото) -->
+     <widget class="QLabel" name="goldpliteIcon">
+      <property name="geometry">
+       <rect>
+        <x>315</x>
+        <y>297</y>
+        <width>22</width>
+        <height>22</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QLabel" name="goldpliteText">
+      <property name="geometry">
+       <rect>
+        <x>340</x>
+        <y>293</y>
+        <width>200</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Уровень плиток</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="goldpliteValueLabel">
+      <property name="geometry">
+       <rect>
+        <x>505</x>
+        <y>293</y>
+        <width>30</width>
+        <height>25</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>0</string>
+      </property>
+     </widget>
+     <widget class="QFrame" name="goldpliteSliderContainer">
+      <property name="geometry">
+       <rect>
+        <x>311</x>
+        <y>320</y>
+        <width>231</width>
+        <height>30</height>
+       </rect>
+      </property>
+     </widget>
+     
+     <!-- КНОПКА ЗАПУСТИТЬ -->
+     <widget class="QPushButton" name="startButton">
+      <property name="geometry">
+       <rect>
+        <x>235</x>
+        <y>380</y>
+        <width>88</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Запустить</string>
+      </property>
+     </widget>
+     
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
